@@ -112,7 +112,7 @@ body:has(#login:not(.hidden)) .container{min-height:100vh;min-height:100dvh;disp
   <main id="app" class="hidden">
     <div class="hero">
       <div><h1>GoCargo / UES / RyR</h1><p>Estado operativo y revisión de pedidos UES y RyR en una sola pantalla.</p></div>
-      <div class="hero-actions"><button id="lateTransfersBtn" class="btn primary" onclick="procesarTransferenciasAtrasadas()" title="Busca Transferencias completadas que todavía no fueron creadas/vinculadas en UES o RyR y las reprocesa de forma segura">Procesar transferencias atrasadas</button><button id="refreshAllBtn" class="btn secondary" onclick="refrescarTodo()" title="Comprueba incidencias, repara asignaciones seguras y sincroniza hasta 20 ORD pendientes por clic, solo si corresponde">↻ Actualizar</button><span id="lastRefreshAt" class="muted" role="status" aria-live="polite" style="font-size:11px;align-self:center"></span></div>
+      <div class="hero-actions"><button id="lateTransfersBtn" class="btn primary" onclick="procesarTransferenciasAtrasadas()" title="Busca Transferencias completadas que todavía no fueron creadas/vinculadas en UES o RyR y las reprocesa de forma segura">Procesar transferencias</button><button id="refreshAllBtn" class="btn secondary" onclick="refrescarTodo()" title="Comprueba incidencias, repara asignaciones seguras y sincroniza hasta 20 ORD pendientes por clic, solo si corresponde">↻ Actualizar</button><span id="lastRefreshAt" class="muted" role="status" aria-live="polite" style="font-size:11px;align-self:center"></span></div>
     </div>
     <div id="refreshErrorResults" class="hidden" aria-live="polite" style="margin-bottom:16px"></div>
 
@@ -1537,7 +1537,7 @@ async function procesarTransferenciasAtrasadas(){
   const btn=document.getElementById("lateTransfersBtn");
   if(!confirm("¿Procesar ahora las Transferencias completadas que todavía no fueron creadas o vinculadas en UES/RyR? La Torre verificará cada ORD antes de crearla."))return;
 
-  const original=btn?.textContent||"Procesar transferencias atrasadas";
+  const original=btn?.textContent||"Procesar transferencias";
   if(btn){
     btn.disabled=true;
     btn.textContent="Procesando…";
